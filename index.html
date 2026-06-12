@@ -591,13 +591,16 @@
       <button type="button" class="back-link" id="gateBack">&larr; Back</button>
       <div class="row2">
         <div class="field"><label for="gf-first">First name <span class="req" aria-hidden="true">*</span></label><input type="text" id="gf-first" autocomplete="given-name" required><span class="err" role="alert">Enter your first name</span></div>
-        <div class="field"><label for="gf-email"><span id="gf-email-label">Work email</span> <span class="req" aria-hidden="true">*</span></label><input type="email" id="gf-email" inputmode="email" autocomplete="email" placeholder="you@company.co.uk" required><span class="err" role="alert">Enter a valid email</span></div>
+        <div class="field"><label for="gf-last">Second name <span class="req" aria-hidden="true">*</span></label><input type="text" id="gf-last" autocomplete="family-name" required><span class="err" role="alert">Enter your second name</span></div>
       </div>
       <div class="row2">
-        <div class="field"><label for="gf-job">Job title <span class="req" aria-hidden="true">*</span></label><input type="text" id="gf-job" autocomplete="organization-title" required><span class="err" role="alert">Enter your job title</span></div>
+        <div class="field"><label for="gf-email"><span id="gf-email-label">Work email</span> <span class="req" aria-hidden="true">*</span></label><input type="email" id="gf-email" inputmode="email" autocomplete="email" placeholder="you@company.co.uk" required><span class="err" role="alert">Enter a valid email</span></div>
         <div class="field"><label for="gf-phone">Mobile number <span class="req" aria-hidden="true">*</span></label><input type="tel" id="gf-phone" inputmode="tel" autocomplete="tel" required><span class="err" role="alert">Enter your mobile number</span></div>
       </div>
-      <div class="field" id="companyField"><label for="gf-company">Company name <span class="req" aria-hidden="true">*</span></label><input type="text" id="gf-company" autocomplete="organization" required><span class="err" role="alert">Enter your company name</span></div>
+      <div class="row2">
+        <div class="field" id="companyField"><label for="gf-company">Company name <span class="req" aria-hidden="true">*</span></label><input type="text" id="gf-company" autocomplete="organization" required><span class="err" role="alert">Enter your company name</span></div>
+        <div class="field" id="jobField"><label for="gf-job">Job title <span class="req" aria-hidden="true">*</span></label><input type="text" id="gf-job" autocomplete="organization-title" required><span class="err" role="alert">Enter your job title</span></div>
+      </div>
       <div class="field" id="employerQ"><label for="gf-are-btn">Are you: <span class="req" aria-hidden="true">*</span></label>
         <div class="fsel">
           <select id="gf-are" class="loc-native" aria-hidden="true" tabindex="-1" required><option value="" selected></option><option>Hiring for my team</option><option>Planning future hires</option><option>Reviewing team salaries</option></select>
@@ -1028,6 +1031,7 @@ function chooseType(t) {
   $("gf-email-label").textContent = t === "Employer" ? "Work email" : "Email address";
   $("gf-email").placeholder = t === "Employer" ? "you@company.co.uk" : "you@email.co.uk";
   $("companyField").hidden = t !== "Employer";
+  $("jobField").style.gridColumn = t === "Employer" ? "" : "1 / -1";
   $("gf-job").placeholder = t === "Employer" ? "e.g. Head of" : "e.g. Developer";
   $("employerQ").hidden = t !== "Employer";
   $("candidateQ").hidden = t === "Employer";
@@ -1071,7 +1075,7 @@ initFormSelect("gf-care");
 $("gateForm").addEventListener("submit", e => {
   e.preventDefault();
   let firstInvalid = null;
-  const checks = ["gf-first", "gf-email", "gf-job", "gf-phone"];
+  const checks = ["gf-first", "gf-last", "gf-email", "gf-job", "gf-phone"];
   if (gateType === "Employer") checks.push("gf-company", "gf-are");
   else checks.push("gf-care");
   for (const id of checks) {
